@@ -440,15 +440,15 @@ watch(locale, () => {
 }
 
 .section-card:hover {
-  box-shadow: 0 8px 30px rgba(30, 58, 95, 0.1);
+  box-shadow: 0 8px 30px rgba(45, 74, 106, 0.1);
 }
 
 .subsection-title {
   font-size: 22px;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin-bottom: 24px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #2c5282;
+  border-bottom: 2px solid var(--primary-light);
   font-weight: 600;
   letter-spacing: 1px;
 }
@@ -470,7 +470,7 @@ watch(locale, () => {
   height: 160px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.15);
+  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.15);
   border: 2px solid #fff;
 }
 
@@ -482,7 +482,7 @@ watch(locale, () => {
 }
 
 .avatar-placeholder {
-  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -497,14 +497,14 @@ watch(locale, () => {
 
 .teacher-info h4 {
   font-size: 26px;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin: 0 0 10px 0;
   font-weight: 600;
 }
 
 .teacher-title {
   font-size: 15px;
-  color: #2c5282;
+  color: var(--primary-light);
   margin: 0 0 16px 0;
   font-weight: 500;
   letter-spacing: 0.5px;
@@ -549,14 +549,14 @@ watch(locale, () => {
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.2);
   border: 2px solid #fff;
 }
 
@@ -568,14 +568,14 @@ watch(locale, () => {
 
 .teacher-info-compact h5 {
   font-size: 18px;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin: 0 0 6px 0;
   font-weight: 600;
 }
 
 .teacher-role {
   font-size: 13px;
-  color: #2c5282;
+  color: var(--primary-light);
   margin: 0 0 10px 0;
   font-weight: 500;
 }
@@ -613,7 +613,7 @@ watch(locale, () => {
 }
 
 .member-card:hover {
-  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
+  box-shadow: 0 8px 24px rgba(45, 74, 106, 0.12);
   transform: translateY(-4px);
   border-color: #d0d7de;
 }
@@ -624,14 +624,14 @@ watch(locale, () => {
   margin: 0 auto 14px;
   border-radius: 50%;
   overflow: hidden;
-  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 28px;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.2);
   border: 2px solid #fff;
 }
 
@@ -643,7 +643,7 @@ watch(locale, () => {
 
 .member-info h5 {
   font-size: 15px;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin: 0 0 6px 0;
   font-weight: 600;
 }

@@ -391,7 +391,7 @@ onUnmounted(() => {
 
 .image-placeholder.graduate {
   background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #1e40af;
+  color: var(--primary-color);
 }
 
 .image-caption {

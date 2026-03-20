@@ -1,12 +1,12 @@
 :root {
-  /* 主题色 - 学术蓝 */
-  --primary-color: #1a3a5c;
-  --primary-light: #2d5a8a;
-  --primary-dark: #0f2540;
+  /* 主题色 - 学术蓝（调浅） */
+  --primary-color: #2d4a6a;
+  --primary-light: #4a6fa5;
+  --primary-dark: #1a3a5c;
 
   /* 辅助色 */
   --secondary-color: #64748b;
-  --accent-color: #3b82f6;
+  --accent-color: #60a5fa;
   --success-color: #10b981;
   --warning-color: #f59e0b;
   --danger-color: #ef4444;

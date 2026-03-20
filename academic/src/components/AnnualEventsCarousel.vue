@@ -98,7 +98,7 @@ onMounted(() => {
 <style scoped>
 .annual-events-carousel {
   position: relative;
-  background: linear-gradient(135deg, #1a3a5c 0%, #2d5a8a 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   margin-bottom: var(--spacing-lg);

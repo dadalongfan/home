@@ -335,43 +335,53 @@ watch(locale, () => {
 .banner-title {
   position: absolute;
   left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  bottom: 0;
   z-index: 10;
-  padding: 20px;
+  padding: 15px 20px;
   background: rgba(255, 255, 255, 0.85);
   border-radius: 8px;
   backdrop-filter: blur(5px);
+  max-width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-height: 200px;
+  box-sizing: border-box;
 }
 
 .site-title {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 40px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 8px;
-  letter-spacing: 1px;
+  margin-bottom: 10px;
+  letter-spacing: 10px;
+  line-height: 1.3;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .site-title-en {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--text-secondary);
-  letter-spacing: 0.5px;
-}
-
-.site-subtitle {
-  font-size: 13px;
-  color: var(--text-secondary);
-  font-weight: 400;
+  letter-spacing: 4px;
   line-height: 1.4;
 }
 
+.site-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 2.5px;
+}
+
 .site-slogan {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--primary-color);
   font-weight: 600;
   margin-top: 10px;
@@ -380,14 +390,18 @@ watch(locale, () => {
   font-style: italic;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  letter-spacing: 5px;
+  line-height: 1.4;
 }
 
 .site-slogan-en {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--text-secondary);
   font-weight: 500;
   font-style: italic;
+  letter-spacing: 3.5px;
+  line-height: 1.4;
 }
 
 /* 语言切换在图片右侧 */
@@ -423,7 +437,7 @@ watch(locale, () => {
 }
 
 .language-btn.active {
-  background: var(--primary-color);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   color: white;
   font-weight: 600;
 }
@@ -456,8 +470,9 @@ watch(locale, () => {
   color: white;
   text-decoration: none;
   padding: 12px 20px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
+  font-family: var(--font-sans);
   transition: all 0.3s ease;
   white-space: nowrap;
   flex: 1;
@@ -505,7 +520,8 @@ watch(locale, () => {
   padding: 12px 16px;
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 18px;
+  font-family: var(--font-sans);
   transition: all 0.3s ease;
   border-bottom: 1px solid #f0f0f0;
   text-align: center;
@@ -535,8 +551,9 @@ watch(locale, () => {
 @media (max-width: 968px) {
   .banner-title {
     left: 10px;
-    padding: 15px;
-    max-width: 50%;
+    padding: 10px 15px;
+    max-width: 55%;
+    max-height: 180px;
   }
 
   .banner-language {
@@ -544,7 +561,28 @@ watch(locale, () => {
   }
 
   .site-title {
-    font-size: 20px;
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+
+  .site-title-en {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .site-slogan {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    padding-top: 6px;
+    gap: 2px;
+  }
+
+  .site-slogan-en {
+    font-size: 12px;
+    letter-spacing: 1.5px;
   }
 
   .site-subtitle {

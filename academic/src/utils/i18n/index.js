@@ -154,7 +154,7 @@ const messages = {
     'news': 'News & Events',
     'members': 'Team Members',
     'publications': 'Research',
-    'projects': 'Application Development',
+    'projects': 'Application R&D',
     'gallery': 'Gallery',
     'culture': 'Culture',
     'recruitment': 'Join Us',

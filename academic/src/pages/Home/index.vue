@@ -77,9 +77,7 @@
       <div class="nav-cards">
         <!-- 研究方向 -->
         <a href="./publications.html" class="nav-card">
-          <div class="nav-icon">
-            <el-icon :size="32" color="#fff"><Collection /></el-icon>
-          </div>
+          <img src="/研究方向.png" alt="研究方向" class="nav-card-img" />
           <h3 class="nav-title">{{ $t('home.researchDirection') }}</h3>
           <p class="nav-desc">{{ $t('home.researchDirectionDesc') }}</p>
           <span class="nav-link">{{ $t('home.viewAll') }}</span>
@@ -87,9 +85,7 @@
 
         <!-- 课题组简介 -->
         <a href="./team-intro.html" class="nav-card">
-          <div class="nav-icon">
-            <el-icon :size="32" color="#fff"><UserFilled /></el-icon>
-          </div>
+          <img src="/课题组简介.png" alt="课题组简介" class="nav-card-img" />
           <h3 class="nav-title">{{ $t('home.teamIntro') }}</h3>
           <p class="nav-desc">{{ teamIntroBrief || $t('home.teamIntroDesc') }}</p>
           <span class="nav-link">{{ $t('home.viewAll') }}</span>
@@ -97,9 +93,7 @@
 
         <!-- 负责人简介 -->
         <a href="./leader-intro.html" class="nav-card">
-          <div class="nav-icon">
-            <el-icon :size="32" color="#fff"><User /></el-icon>
-          </div>
+          <img src="/负责人简介.png" alt="负责人简介" class="nav-card-img" />
           <h3 class="nav-title">{{ $t('home.leaderIntro') }}</h3>
           <p class="nav-desc">{{ leaderIntroBrief || $t('home.leaderIntroDesc') }}</p>
           <span class="nav-link">{{ $t('home.viewAll') }}</span>
@@ -107,9 +101,7 @@
 
         <!-- 招贤纳士 -->
         <a href="./recruitment.html" class="nav-card">
-          <div class="nav-icon">
-            <el-icon :size="32" color="#fff"><School /></el-icon>
-          </div>
+          <img src="/招贤纳士.png" alt="招贤纳士" class="nav-card-img" />
           <h3 class="nav-title">{{ $t('home.recruitment') }}</h3>
           <p class="nav-desc">{{ $t('home.recruitmentDesc') }}</p>
           <span class="nav-link">{{ $t('home.viewAll') }}</span>
@@ -121,7 +113,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted, computed } from 'vue'
-import { Loading, Collection, UserFilled, User, School } from '@element-plus/icons-vue'
+import { Loading } from '@element-plus/icons-vue'
 import { slideshowApi, leaderApi, newsApi, publicationsApi } from '../../api'
 import { API_BASE_URL } from '../../config'
 import { useTranslation } from '../../utils/i18n/useTranslation'
@@ -502,13 +494,13 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #1e3a5f 0%, #2c5282 50%, #3182ce 100%);
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-light) 50%, var(--accent-color) 100%);
   transform: scaleX(0);
   transition: transform 0.4s ease;
 }
 
 .nav-card:hover {
-  box-shadow: 0 20px 40px rgba(30, 58, 95, 0.15);
+  box-shadow: 0 20px 40px rgba(45, 74, 106, 0.15);
   transform: translateY(-8px);
   border-color: #d0d7de;
 }
@@ -517,36 +509,17 @@ onUnmounted(() => {
   transform: scaleX(1);
 }
 
-.nav-icon {
-  width: 64px;
-  height: 64px;
-  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.3);
-  position: relative;
-}
-
-.nav-icon::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
-}
-
-.nav-icon .el-icon {
-  position: relative;
-  z-index: 1;
+.nav-card-img {
+  width: 240px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 16px;
 }
 
 .nav-title {
   font-family: var(--font-serif);
   font-size: 18px;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin-bottom: 16px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -563,21 +536,21 @@ onUnmounted(() => {
 }
 
 .nav-link {
-  color: #2c5282;
+  color: var(--primary-light);
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.5px;
   padding: 8px 20px;
-  border: 1.5px solid #2c5282;
+  border: 1.5px solid var(--primary-light);
   border-radius: 20px;
   transition: all 0.3s ease;
   background: transparent;
 }
 
 .nav-card:hover .nav-link {
-  background: #2c5282;
+  background: var(--primary-light);
   color: white;
-  border-color: #2c5282;
+  border-color: var(--primary-light);
 }
 
 .loading-container {

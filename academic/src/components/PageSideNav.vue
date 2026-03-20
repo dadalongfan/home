@@ -96,14 +96,14 @@ const handleClick = (id) => {
 
 .side-nav-link:hover {
   background: #f1f5f9;
-  color: #1e3a5f;
+  color: var(--primary-color);
 }
 
 .side-nav-item.active .side-nav-link {
-  background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
   color: white;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.25);
 }
 
 /* 响应式 */

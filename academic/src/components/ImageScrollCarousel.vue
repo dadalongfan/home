@@ -305,21 +305,21 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 16px 16px 12px;
-  border-bottom: 2px solid #2c5282;
+  border-bottom: 2px solid var(--primary-light);
   background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .carousel-title {
   font-size: 18px;
   font-weight: 600;
-  color: #1e3a5f;
+  color: var(--primary-color);
   margin: 0;
   letter-spacing: 1px;
 }
 
 .carousel-more {
   font-size: 13px;
-  color: #2c5282;
+  color: var(--primary-light);
   text-decoration: none;
   transition: all 0.3s ease;
   display: flex;
@@ -328,7 +328,7 @@ onUnmounted(() => {
 }
 
 .carousel-more:hover {
-  color: #1e3a5f;
+  color: var(--primary-color);
   transform: translateX(2px);
 }
 
