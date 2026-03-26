@@ -15,6 +15,11 @@
         <el-tab-pane label="合作伙伴" name="partners">
           <PartnersManage />
         </el-tab-pane>
+
+        <!-- 合作领域管理 -->
+        <el-tab-pane label="合作领域" name="collaboration-areas">
+          <CollaborationAreasManage />
+        </el-tab-pane>
       </el-tabs>
     </el-card>
   </div>
@@ -24,6 +29,7 @@
 import { ref } from 'vue'
 import ExpertiseManage from './components/ExpertiseManage.vue'
 import PartnersManage from './components/PartnersManage.vue'
+import CollaborationAreasManage from './components/CollaborationAreasManage.vue'
 
 const activeTab = ref('expertise')
 </script>

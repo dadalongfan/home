@@ -2,16 +2,29 @@
   <div id="app">
     <PageHeader />
     <main class="main-content">
-      <PublicationsPage />
+      <!-- 论文年度列表页 -->
+      <PapersYearPage v-if="isYearPage" />
+      <!-- 研究成果主页面 -->
+      <PublicationsPage v-else />
     </main>
     <PageFooter />
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import PageHeader from '/src/components/PageHeader.vue'
 import PageFooter from '/src/components/PageFooter.vue'
 import PublicationsPage from './index.vue'
+import PapersYearPage from './PapersYear.vue'
+
+const isYearPage = ref(false)
+
+onMounted(() => {
+  // 根据当前HTML文件判断是否为年度论文页
+  const pathname = window.location.pathname
+  isYearPage.value = pathname.includes('papers-year.html')
+})
 </script>
 
 <style>

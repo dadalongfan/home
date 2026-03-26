@@ -1,5 +1,8 @@
 <template>
   <div class="partners-manage">
+    <!-- 合作介绍管理 -->
+    <PartnerIntroManage />
+
     <div class="table-header">
       <el-button type="primary" @click="openAddDialog"><el-icon><Plus /></el-icon>添加合作伙伴</el-button>
     </div>
@@ -55,6 +58,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import request from '../../utils/api'
 import { API_BASE_URL } from '../../utils/api'
+import PartnerIntroManage from './PartnerIntroManage.vue'
 
 const loading = ref(false)
 const dialogVisible = ref(false)

@@ -79,54 +79,6 @@
       </el-table>
     </div>
 
-    <!-- 代表论文 -->
-    <div id="section-papers" class="section-card">
-      <h3 class="subsection-title">{{ $t('publications.papers') }}</h3>
-      <div class="papers-list">
-        <div v-for="(paper, index) in papers" :key="index" class="paper-item">
-          <div class="paper-number">[{{ index + 1 }}]</div>
-          <div class="paper-content">
-            <div class="paper-header">
-              <h4 class="paper-title">{{ paper.title }}</h4>
-              <div class="paper-tags">
-              <el-tag v-if="paper.level === 'TOP'" type="danger" size="small">{{ $t('publications.topJournal') }}</el-tag>
-              <el-tag v-else-if="paper.level === '2区'" type="warning" size="small">{{ $t('publications.zone2') }}</el-tag>
-              <el-tag v-else type="info" size="small">{{ paper.level || 'EI' }}</el-tag>
-            </div>
-            </div>
-            <div class="paper-author">{{ paper.authors }}</div>
-            <div class="paper-journal">
-              <strong>{{ paper.journal }}</strong>
-              <span v-if="paper.year">, {{ paper.year }}</span>
-              <span v-if="paper.volume">, <strong>{{ paper.volume }}</strong></span>
-              <span v-if="paper.issue">({{ paper.issue }})</span>
-              <span v-if="paper.pages">: {{ paper.pages }}</span>
-            </div>
-            <div class="paper-actions">
-              <a 
-                v-if="paper.doi"
-                href="#" 
-                class="paper-action-link"
-                @click.prevent="handleDoiClick(paper.doi)"
-              >
-                <el-icon><Link /></el-icon>
-                {{ $t('publications.doiLink') }}
-              </a>
-              <a 
-                v-if="paper.pdfUrl"
-                href="#" 
-                class="paper-action-link"
-                @click.prevent="handlePdfClick(paper.pdfUrl)"
-              >
-                <el-icon><Download /></el-icon>
-                {{ $t('publications.pdfDownload') }}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- 代表专利 -->
     <div id="section-patents" class="section-card">
       <h3 class="subsection-title">{{ $t('publications.patents') }}</h3>
@@ -142,6 +94,32 @@
               <span class="patent-date">{{ patent.authorizationDate }}</span>
             </div>
             <div class="patent-inventors">{{ $t('publications.inventors') }}：{{ patent.inventors }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 代表论文 -->
+    <div id="section-papers" class="section-card">
+      <h3 class="subsection-title">{{ $t('publications.papers') }}</h3>
+      <!-- 按年份分组的论文列表 -->
+      <div class="papers-by-year">
+        <div
+          v-for="yearGroup in groupedPapers"
+          :key="yearGroup.year"
+          class="year-card"
+          @click="goToYearPapers(yearGroup.year)"
+        >
+          <div class="year-header">
+            <span class="year-title">{{ yearGroup.year }}年</span>
+            <span class="year-count">{{ yearGroup.papers.length }} 篇论文</span>
+            <el-icon class="year-arrow"><ArrowRight /></el-icon>
+          </div>
+          <div class="year-preview">
+            <span v-for="(paper, idx) in yearGroup.previewPapers" :key="idx" class="preview-title">
+              {{ paper.title }}{{ idx < yearGroup.previewPapers.length - 1 ? '；' : '' }}
+            </span>
+            <span v-if="yearGroup.papers.length > 3" class="more-indicator">...</span>
           </div>
         </div>
       </div>
@@ -176,7 +154,7 @@
 
 <script setup>
 import { ref, onMounted, computed, nextTick, onUnmounted, watch } from 'vue'
-import { Link, Download, Trophy, Loading } from '@element-plus/icons-vue'
+import { Link, Download, Trophy, Loading, ArrowRight } from '@element-plus/icons-vue'
 import { getFullFileUrl } from '@/utils/api'
 import { publicationsApi, projectsApi } from '@/api'
 import { useTranslation } from '@/utils/i18n/useTranslation'
@@ -192,8 +170,8 @@ const activeSection = ref('section-research')
 const navItems = computed(() => [
   { id: 'section-research', label: i18n.global.t('publications.researchDirections') },
   { id: 'section-projects', label: i18n.global.t('publications.projects') },
-  { id: 'section-papers', label: i18n.global.t('publications.papers') },
-  { id: 'section-patents', label: i18n.global.t('publications.patents') }
+  { id: 'section-patents', label: i18n.global.t('publications.patents') },
+  { id: 'section-papers', label: i18n.global.t('publications.papers') }
 ])
 
 // 点击导航项滚动到对应区块
@@ -297,6 +275,32 @@ const isTranslating = computed(() =>
   isTranslatingProjects.value ||
   isTranslatingResearchDirections.value
 )
+
+// 按年份分组的论文
+const groupedPapers = computed(() => {
+  const groups = {}
+  papers.value.forEach(paper => {
+    const year = paper.year || '未知年份'
+    if (!groups[year]) {
+      groups[year] = []
+    }
+    groups[year].push(paper)
+  })
+  
+  // 转换为数组并按年份降序排序
+  return Object.keys(groups)
+    .sort((a, b) => b - a)
+    .map(year => ({
+      year,
+      papers: groups[year],
+      previewPapers: groups[year].slice(0, 3) // 只取前3篇作为预览
+    }))
+})
+
+// 跳转到年度论文页面
+const goToYearPapers = (year) => {
+  window.location.href = `./papers-year.html?year=${year}`
+}
 
 // 获取项目级别标签类型
 const getProjectLevelType = (type) => {
@@ -571,6 +575,74 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
+}
+
+/* 按年份分组论文样式 */
+.papers-by-year {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.year-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  border-left: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.year-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(5px);
+}
+
+.year-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.year-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-color);
+  font-family: var(--font-serif);
+}
+
+.year-count {
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: var(--bg-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.year-arrow {
+  margin-left: auto;
+  color: var(--primary-color);
+  font-size: 18px;
+}
+
+.year-preview {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.preview-title {
+  margin-right: 4px;
+}
+
+.more-indicator {
+  color: var(--text-tertiary);
 }
 
 .paper-item,

@@ -40,10 +40,8 @@
 
       <template v-else>
         <!-- 合作介绍 -->
-        <div class="intro-section">
-          <p class="intro-text">
-            {{ $t('publications.partnersIntro') }}
-          </p>
+        <div v-if="partnerIntro && partnerIntro.isVisible === 1" class="intro-section">
+          <p class="intro-text">{{ partnerIntro.content }}</p>
         </div>
 
         <!-- 合作单位 -->
@@ -67,27 +65,18 @@
         <div class="areas-section">
           <h4 class="section-subtitle">{{ $t('publications.collaborationAreas') }}</h4>
           <div class="areas-grid">
-            <div class="area-item">
-              <div class="area-icon">🏭</div>
-              <h5>{{ $t('publications.area1Title') }}</h5>
-              <p>{{ $t('publications.area1Desc') }}</p>
-            </div>
-            <div class="area-item">
-              <div class="area-icon">🔬</div>
-              <h5>{{ $t('publications.area2Title') }}</h5>
-              <p>{{ $t('publications.area2Desc') }}</p>
-            </div>
-            <div class="area-item">
-              <div class="area-icon">⚙️</div>
-              <h5>{{ $t('publications.area3Title') }}</h5>
-              <p>{{ $t('publications.area3Desc') }}</p>
-            </div>
-            <div class="area-item">
-              <div class="area-icon">🔧</div>
-              <h5>{{ $t('publications.area4Title') }}</h5>
-              <p>{{ $t('publications.area4Desc') }}</p>
+            <div v-for="area in collaborationAreas" :key="area.id" class="area-item">
+              <div class="area-icon">{{ area.icon || '🔹' }}</div>
+              <h5>{{ area.title }}</h5>
+              <p>{{ area.description }}</p>
             </div>
           </div>
+          <!-- 空状态 -->
+          <el-empty
+            v-if="collaborationAreas.length === 0"
+            :description="$t('publications.noCollaborationAreas')"
+            :image-size="150"
+          />
         </div>
       </template>
     </div>
@@ -125,9 +114,22 @@ const {
   textFields: ['name', 'cooperationType']
 })
 
+// 合作领域
+const {
+  originalData: originalCollaborationAreas,
+  displayData: collaborationAreas,
+  updateOriginalData: updateCollaborationAreas,
+  isTranslating: isTranslatingCollaborationAreas
+} = useTranslation([], {
+  textFields: ['title', 'description']
+})
+
+// 合作介绍
+const partnerIntro = ref(null)
+
 // 计算是否正在翻译
 const isTranslating = computed(() =>
-  isTranslatingExpertise.value || isTranslatingPartners.value
+  isTranslatingExpertise.value || isTranslatingPartners.value || isTranslatingCollaborationAreas.value
 )
 
 // 导航相关
@@ -197,6 +199,26 @@ const loadPartners = async () => {
   }
 }
 
+// 加载合作领域数据
+const loadCollaborationAreas = async () => {
+  try {
+    const res = await publicationsApi.getCollaborationAreas()
+    updateCollaborationAreas(res.data || [])
+  } catch (error) {
+    console.error('加载合作领域数据失败:', error)
+  }
+}
+
+// 加载合作介绍数据
+const loadPartnerIntro = async () => {
+  try {
+    const res = await publicationsApi.getPartnerIntro()
+    partnerIntro.value = res.data
+  } catch (error) {
+    console.error('加载合作介绍数据失败:', error)
+  }
+}
+
 // 解析URL参数并跳转到指定区块
 const scrollToTab = () => {
   setTimeout(() => {
@@ -220,6 +242,8 @@ const scrollToTab = () => {
 onMounted(() => {
   loadExpertise()
   loadPartners()
+  loadCollaborationAreas()
+  loadPartnerIntro()
 
   nextTick(() => {
     scrollToTab()

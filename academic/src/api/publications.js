@@ -20,5 +20,11 @@ export const publicationsApi = {
   getHonors: () => request.get('/honors/list').catch(() => ({ data: [] })),
 
   // 获取合作伙伴列表
-  getPartners: () => request.get('/partners/list').catch(() => ({ data: [] }))
+  getPartners: () => request.get('/partners/list').catch(() => ({ data: [] })),
+
+  // 获取合作领域列表
+  getCollaborationAreas: () => request.get('/collaboration-areas/list').catch(() => ({ data: [] })),
+
+  // 获取合作介绍
+  getPartnerIntro: () => request.get('/partner-intro/info').catch(() => ({ data: null }))
 }
