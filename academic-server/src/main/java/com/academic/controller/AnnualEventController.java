@@ -130,4 +130,18 @@ public class AnnualEventController {
             return Result.error("删除事件失败");
         }
     }
+
+    /**
+     * 获取所有年份列表（前台）
+     */
+    @GetMapping("/years")
+    public Result<List<Integer>> getYears() {
+        try {
+            List<Integer> years = eventService.getYears();
+            return Result.success(years);
+        } catch (Exception e) {
+            log.error("获取年份列表失败: {}", e.getMessage());
+            return Result.error("获取年份列表失败");
+        }
+    }
 }

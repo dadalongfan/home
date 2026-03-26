@@ -63,7 +63,6 @@
                 <el-tag :type="getRoleTagType(row.roleName)">{{ row.roleName || '未分配' }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="grade" label="年级" width="100" />
             <el-table-column prop="email" label="邮箱" min-width="150" show-overflow-tooltip />
             <el-table-column prop="researchDirection" label="研究方向" min-width="150" show-overflow-tooltip />
             <el-table-column prop="isGraduated" label="状态" width="80">
@@ -126,6 +125,14 @@
                 />
               </template>
             </el-table-column>
+            <el-table-column prop="isClickable" label="详情页" width="100">
+              <template #default="{ row }">
+                <el-switch
+                  v-model="row.isClickable"
+                  @change="(val) => handleClickableChange(row.id, val)"
+                />
+              </template>
+            </el-table-column>
             <el-table-column prop="status" label="状态" width="100">
               <template #default="{ row }">
                 <el-tag v-if="row.status === 1" type="success">启用</el-tag>
@@ -155,7 +162,7 @@
             <el-alert
               title="提示"
               type="info"
-              description="点击上下箭头调整角色显示顺序。角色下有成员时无法删除。"
+              description="点击上下箭头调整角色显示顺序。角色下有成员时无法删除。开启详情页后，该角色成员将拥有独立的详情页面。"
               show-icon
               :closable="false"
             />
@@ -209,12 +216,20 @@
           <el-input v-model="memberForm.phone" placeholder="请输入电话" />
         </el-form-item>
 
-        <el-form-item label="年级" prop="grade">
-          <el-input-number v-model="memberForm.grade" :min="2000" :max="2030" placeholder="请输入年级" />
+        <el-form-item label="入学年份" prop="enrollmentYear">
+          <el-input-number v-model="memberForm.enrollmentYear" :min="2000" :max="2030" placeholder="请输入入学年份" />
+        </el-form-item>
+
+        <el-form-item label="专业" prop="major">
+          <el-input v-model="memberForm.major" placeholder="请输入专业" />
         </el-form-item>
 
         <el-form-item label="是否毕业">
           <el-switch v-model="memberForm.isGraduated" />
+        </el-form-item>
+
+        <el-form-item label="毕业去向" prop="destination">
+          <el-input v-model="memberForm.destination" placeholder="请输入毕业去向（如：升学学校、就业单位等）" />
         </el-form-item>
 
         <el-form-item label="荣誉标记" prop="honors">
@@ -232,6 +247,22 @@
 
         <el-form-item label="研究方向" prop="researchDirection">
           <el-input v-model="memberForm.researchDirection" placeholder="请输入研究方向" />
+        </el-form-item>
+
+        <el-form-item label="详细介绍" prop="detailContent">
+          <div class="editor-container">
+            <Toolbar
+              style="border-bottom: 1px solid #ccc"
+              :editor="memberEditorRef"
+              :defaultConfig="toolbarConfig"
+            />
+            <Editor
+              v-model="memberEditorContent"
+              :defaultConfig="editorConfig"
+              @onCreated="handleMemberEditorCreated"
+              @onChange="handleMemberEditorChange"
+            />
+          </div>
         </el-form-item>
 
         <el-form-item label="状态">
@@ -268,6 +299,11 @@
           <el-switch v-model="roleForm.isVisible" />
         </el-form-item>
 
+        <el-form-item label="详情页">
+          <el-switch v-model="roleForm.isClickable" />
+          <span class="form-tip">开启后，该角色成员在网站前端可点击进入详情页</span>
+        </el-form-item>
+
         <el-form-item label="状态">
           <el-radio-group v-model="roleForm.status">
             <el-radio :value="1">启用</el-radio>
@@ -285,11 +321,16 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, computed, nextTick, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, ArrowUp, ArrowDown } from '@element-plus/icons-vue'
 import { getFullImageUrl, API_BASE_URL } from '../utils/api'
 import { memberApi, memberRoleApi } from '../api'
+// 导入WangEditor
+import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
+import '@wangeditor/editor/dist/css/style.css'
+// 引入公共编辑器配置
+import { toolbarConfig, editorConfig, imageManager } from '../utils/editorConfig'
 
 // 当前激活的标签页
 const activeTab = ref('members')
@@ -316,13 +357,41 @@ const memberForm = reactive({
   avatarUrl: '',
   email: '',
   phone: '',
-  grade: null,
+  enrollmentYear: null,
+  major: '',
   isGraduated: false,
+  destination: '',
   honors: '',
   bio: '',
   researchDirection: '',
+  detailContent: '',
   status: 1
 })
+
+// WangEditor 配置
+const memberEditorRef = ref(null)
+const memberEditorContent = ref('')
+
+const handleMemberEditorChange = (editor) => {
+  memberEditorContent.value = editor.getHtml()
+  memberForm.detailContent = memberEditorContent.value
+}
+
+watch(
+  () => memberForm.detailContent,
+  (newVal) => {
+    // 只有在编辑器已初始化，且内容确实不同时才更新
+    if (memberEditorRef.value && newVal !== memberEditorContent.value) {
+      memberEditorContent.value = newVal
+      nextTick(() => {
+        const editor = memberEditorRef.value
+        if (editor && editor.getHtml() !== newVal) {
+          editor.setHtml(newVal || '')
+        }
+      })
+    }
+  }
+)
 
 const memberRules = {
   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
@@ -353,6 +422,7 @@ const roleForm = reactive({
   name: '',
   sortOrder: 0,
   isVisible: true,
+  isClickable: false,
   status: 1
 })
 
@@ -444,17 +514,46 @@ const getRoleTagType = (roleName) => {
 
 // ==================== 成员管理方法 ====================
 
+// 默认富文本模板
+const defaultDetailTemplate = `<h2>一、履历</h2>
+<p>请在此处填写个人履历信息...</p>
+<p><br></p>
+<h2>二、专长</h2>
+<p>请在此处填写专业特长...</p>
+<p><br></p>
+<h2>三、成就</h2>
+<p>请在此处填写主要成就...</p>
+<p><br></p>
+<h2>四、荣誉</h2>
+<p>请在此处填写获得荣誉...</p>`
+
 const openMemberDialog = (row = null) => {
   if (row) {
     Object.assign(memberForm, {
       ...row,
       roleId: row.roleId,
-      grade: row.grade ? Number(row.grade) : null
+      enrollmentYear: row.enrollmentYear ? Number(row.enrollmentYear) : null
     })
+    // 先设置编辑器内容，确保对话框打开时有内容
+    memberEditorContent.value = row.detailContent || ''
   } else {
     resetMemberForm()
+    // 添加新成员时，设置默认模板
+    memberEditorContent.value = defaultDetailTemplate
+    memberForm.detailContent = defaultDetailTemplate
   }
   memberDialogVisible.value = true
+}
+
+const handleMemberEditorCreated = (editor) => {
+  memberEditorRef.value = editor
+  // 编辑器创建完成后，设置内容
+  nextTick(() => {
+    if (memberEditorContent.value) {
+      editor.setHtml(memberEditorContent.value)
+    }
+    imageManager.checkImagesDeletion(editor)
+  })
 }
 
 const resetMemberForm = () => {
@@ -466,19 +565,31 @@ const resetMemberForm = () => {
     avatarUrl: '',
     email: '',
     phone: '',
-    grade: null,
+    enrollmentYear: null,
+    major: '',
     isGraduated: false,
+    destination: '',
     honors: '',
     bio: '',
     researchDirection: '',
+    detailContent: '',
     status: 1
   })
+  memberEditorContent.value = ''
 }
 
 const handleSubmitMember = async () => {
   try {
     await memberFormRef.value.validate()
     const submitData = { ...memberForm }
+
+    // 处理入学年份字段：如果为空字符串或undefined，设为null
+    if (submitData.enrollmentYear === '' || submitData.enrollmentYear === undefined) {
+      submitData.enrollmentYear = null
+    }
+
+    // 检查图片删除
+    imageManager.checkImagesDeletion(memberEditorRef.value)
 
     if (submitData.id) {
       await memberApi.update(submitData.id, submitData)
@@ -620,12 +731,25 @@ const handleVisibilityChange = async (id, isVisible) => {
   }
 }
 
+const handleClickableChange = async (id, isClickable) => {
+  try {
+    const res = await memberRoleApi.update(id, { isClickable })
+    if (res.code === 200) {
+      ElMessage.success('详情页设置更新成功')
+    }
+  } catch (error) {
+    console.error('切换详情页设置失败:', error)
+    await loadRolesList()
+  }
+}
+
 const openRoleDialog = (row = null) => {
   if (row) {
     roleForm.id = row.id
     roleForm.name = row.name
     roleForm.sortOrder = row.sortOrder
     roleForm.isVisible = row.isVisible
+    roleForm.isClickable = row.isClickable || false
     roleForm.status = row.status
   } else {
     resetRoleForm()
@@ -639,7 +763,9 @@ const resetRoleForm = () => {
   roleForm.id = null
   roleForm.name = ''
   roleForm.sortOrder = 0
+  roleForm.isClickable = false
   roleForm.isVisible = true
+  roleForm.hasDetailPage = false
   roleForm.status = 1
 }
 
@@ -651,6 +777,7 @@ const handleSubmitRole = async () => {
       name: roleForm.name,
       sortOrder: roleForm.sortOrder,
       isVisible: roleForm.isVisible,
+      isClickable: roleForm.isClickable,
       status: roleForm.status
     }
 
@@ -767,5 +894,42 @@ onMounted(() => {
   font-size: 12px;
   color: #999;
   margin-top: 8px;
+}
+
+/* 编辑器容器样式 */
+.editor-container {
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+/* 编辑器工具栏样式 */
+:deep(.w-e-toolbar) {
+  background-color: #f5f7fa;
+  border-bottom: 1px solid #dcdfe6;
+}
+
+/* 编辑器内容区域样式 */
+:deep(.w-e-text-container) {
+  background-color: white;
+  height: 400px;
+  overflow-y: auto;
+}
+
+/* 编辑器按钮样式 */
+:deep(.w-e-bar-item) {
+  transition: all 0.3s;
+}
+
+:deep(.w-e-bar-item:hover) {
+  background-color: rgba(220, 224, 229, 0.6);
+}
+
+/* 表单提示文字 */
+.form-tip {
+  margin-left: 10px;
+  color: #909399;
+  font-size: 12px;
 }
 </style>

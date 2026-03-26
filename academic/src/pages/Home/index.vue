@@ -216,13 +216,8 @@ const fetchSlideshows = async () => {
   try {
     const res = await slideshowApi.getList()
     const data = res.data || []
-    // 将相对路径转换为完整URL
-    slides.value = data.map(item => {
-      if (item.imageUrl && !item.imageUrl.startsWith('http://') && !item.imageUrl.startsWith('https://')) {
-        return `${API_BASE_URL}${item.imageUrl}`
-      }
-      return item.imageUrl
-    })
+    // 注意：后端现在直接返回完整的MinIO URL，无需转换
+    slides.value = data.map(item => item.imageUrl)
   } catch (error) {
     console.error('获取幻灯片失败:', error)
   }

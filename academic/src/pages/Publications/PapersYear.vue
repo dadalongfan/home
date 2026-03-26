@@ -34,11 +34,6 @@
           <div class="paper-content">
             <div class="paper-header">
               <h4 class="paper-title">{{ paper.title }}</h4>
-              <div class="paper-tags">
-                <el-tag v-if="paper.level === 'TOP'" type="danger" size="small">{{ $t('publications.topJournal') }}</el-tag>
-                <el-tag v-else-if="paper.level === '2区'" type="warning" size="small">{{ $t('publications.zone2') }}</el-tag>
-                <el-tag v-else type="info" size="small">{{ paper.level || 'EI' }}</el-tag>
-              </div>
             </div>
             <div class="paper-author">{{ paper.authors }}</div>
             <div class="paper-journal">
@@ -285,10 +280,6 @@ onMounted(() => {
   margin: 0;
   flex: 1;
   line-height: 1.5;
-}
-
-.paper-tags {
-  flex-shrink: 0;
 }
 
 .paper-author {

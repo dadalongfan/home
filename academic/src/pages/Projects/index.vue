@@ -60,24 +60,33 @@
             </div>
           </div>
         </div>
+      </template>
+    </div>
 
-        <!-- 合作领域 -->
-        <div class="areas-section">
-          <h4 class="section-subtitle">{{ $t('publications.collaborationAreas') }}</h4>
-          <div class="areas-grid">
-            <div v-for="area in collaborationAreas" :key="area.id" class="area-item">
-              <div class="area-icon">{{ area.icon || '🔹' }}</div>
-              <h5>{{ area.title }}</h5>
-              <p>{{ area.description }}</p>
-            </div>
+    <!-- 合作领域 -->
+    <div id="tab-collaboration-areas" class="section-card">
+      <h3 class="subsection-title">{{ $t('publications.collaborationAreas') }}</h3>
+
+      <!-- 翻译状态 -->
+      <div v-if="isTranslating" class="loading-container">
+        <el-icon class="is-loading" :size="40"><Loading /></el-icon>
+        <p>{{ $t('common.loading') }}</p>
+      </div>
+
+      <template v-else>
+        <div class="areas-grid">
+          <div v-for="area in collaborationAreas" :key="area.id" class="area-item">
+            <div class="area-icon">{{ area.icon || '🔹' }}</div>
+            <h5>{{ area.title }}</h5>
+            <p>{{ area.description }}</p>
           </div>
-          <!-- 空状态 -->
-          <el-empty
-            v-if="collaborationAreas.length === 0"
-            :description="$t('publications.noCollaborationAreas')"
-            :image-size="150"
-          />
         </div>
+        <!-- 空状态 -->
+        <el-empty
+          v-if="collaborationAreas.length === 0"
+          :description="$t('publications.noCollaborationAreas')"
+          :image-size="150"
+        />
       </template>
     </div>
       </div>
@@ -137,7 +146,8 @@ const activeSection = ref('tab-expertise')
 
 const navItems = computed(() => [
   { id: 'tab-expertise', label: i18n.global.t('projects.expertise') },
-  { id: 'tab-partners', label: i18n.global.t('projects.partners') }
+  { id: 'tab-partners', label: i18n.global.t('projects.partners') },
+  { id: 'tab-collaboration-areas', label: i18n.global.t('publications.collaborationAreas') }
 ])
 
 const scrollToSectionById = (id) => {
@@ -155,7 +165,7 @@ let scrollTimer = null
 const handleScroll = () => {
   if (scrollTimer) return
   scrollTimer = setTimeout(() => {
-    const sections = ['tab-expertise', 'tab-partners']
+    const sections = ['tab-expertise', 'tab-partners', 'tab-collaboration-areas']
     for (const sectionId of sections) {
       const element = document.getElementById(sectionId)
       if (element) {

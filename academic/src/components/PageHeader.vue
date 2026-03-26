@@ -9,11 +9,11 @@
           <div class="banner-title">
             <h1 class="site-title">
               介质过程强化团队
-              <span class="site-title-en">Mater Process Intensification Group</span>
+              <span class="site-title-en">Media Process Intensifying Expedition</span>
             </h1>
             <p class="site-slogan">
               我们的事业，化工的未来
-              <span class="site-slogan-en">Our Specialty, ChEng in Future</span>
+              <span class="site-slogan-en">Our Specialty, ChemE in Future</span>
             </p>
           </div>
           <!-- 图片 -->
@@ -112,6 +112,7 @@
               <ul v-show="showProjectsDropdown" class="dropdown-menu">
                 <li><a href="./projects.html?tab=expertise" class="dropdown-item">{{ $t('projects.expertise') }}</a></li>
                 <li><a href="./projects.html?tab=partners" class="dropdown-item">{{ $t('projects.partners') }}</a></li>
+                <li><a href="./projects.html?tab=collaboration-areas" class="dropdown-item">{{ $t('publications.collaborationAreas') }}</a></li>
               </ul>
             </transition>
           </div>
@@ -119,16 +120,16 @@
           <!-- 文化下拉菜单 -->
           <div
             class="nav-item has-dropdown"
-            :class="{ active: currentPage === 'culture' || currentPage === 'journey' || currentPage === 'daily' }"
+            :class="{ active: currentPage === 'culture' }"
             @mouseenter="showCultureDropdown = true"
             @mouseleave="showCultureDropdown = false"
           >
-            <a href="./journey.html" class="nav-link">{{ $t('culture') }}</a>
+            <a href="./culture.html" class="nav-link">{{ $t('culture') }}</a>
             <transition name="dropdown">
               <ul v-show="showCultureDropdown" class="dropdown-menu">
-                <li><a href="./journey.html" class="dropdown-item">{{ $t('culture.researchJourney') }}</a></li>
-                <li><a href="./daily.html" class="dropdown-item">{{ $t('culture.dailyLife') }}</a></li>
-                <li><a href="./culture.html" class="dropdown-item">{{ $t('culture.teamStyle') }}</a></li>
+                <li><a href="./culture.html#section-team-style" class="dropdown-item">{{ $t('culture.teamStyle') }}</a></li>
+                <li><a href="./culture.html#section-journey" class="dropdown-item">{{ $t('culture.researchJourney') }}</a></li>
+                <li><a href="./culture.html#section-daily" class="dropdown-item">{{ $t('culture.dailyLife') }}</a></li>
               </ul>
             </transition>
           </div>
@@ -270,14 +271,10 @@ onMounted(() => {
     currentPage.value = 'projects'
   } else if (path.includes('culture.html')) {
     currentPage.value = 'culture'
-  } else if (path.includes('journey.html')) {
-    currentPage.value = 'journey'
   } else if (path.includes('journey-detail.html')) {
-    currentPage.value = 'journey'
+    currentPage.value = 'culture'
   } else if (path.includes('recruitment.html')) {
     currentPage.value = 'recruitment'
-  } else if (path.includes('daily.html')) {
-    currentPage.value = 'daily'
   }
 
   // 加载数据

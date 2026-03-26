@@ -79,4 +79,15 @@ public class AnnualEventService {
     public boolean deleteEvent(Integer id) {
         return eventMapper.deleteById(id) > 0;
     }
+
+    /**
+     * 获取所有年份列表（前台用）
+     */
+    public List<Integer> getYears() {
+        LambdaQueryWrapper<AnnualEvent> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(AnnualEvent::getStatus, 1);
+        wrapper.orderByDesc(AnnualEvent::getYear);
+        wrapper.select(AnnualEvent::getYear);
+        return eventMapper.selectObjs(wrapper);
+    }
 }

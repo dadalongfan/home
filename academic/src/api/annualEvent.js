@@ -11,6 +11,11 @@ export const annualEventApi = {
     return request.get(`/annual-events/year/${year}`)
   },
 
+  // 获取所有年份列表（前台）
+  getYears: () => {
+    return request.get('/annual-events/years')
+  },
+
   // 获取所有事件（后台）
   getAdminList: () => {
     return request.get('/annual-events/admin/list')

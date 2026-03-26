@@ -40,6 +40,11 @@ public class MemberRole extends BaseEntity {
     private Boolean isVisible;
 
     /**
+     * 是否可点击进入详情页
+     */
+    private Boolean isClickable;
+
+    /**
      * 状态（0:禁用 1:启用）
      */
     private Integer status;

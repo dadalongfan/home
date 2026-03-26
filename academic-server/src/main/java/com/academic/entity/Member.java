@@ -57,11 +57,6 @@ public class Member extends BaseEntity {
     private String phone;
 
     /**
-     * 年级
-     */
-    private Integer grade;
-
-    /**
      * 是否毕业
      */
     private Boolean isGraduated;
@@ -80,6 +75,26 @@ public class Member extends BaseEntity {
      * 研究方向
      */
     private String researchDirection;
+
+    /**
+     * 详细介绍（富文本）
+     */
+    private String detailContent;
+
+    /**
+     * 入学年份
+     */
+    private Integer enrollmentYear;
+
+    /**
+     * 专业
+     */
+    private String major;
+
+    /**
+     * 毕业去向
+     */
+    private String destination;
 
     /**
      * 状态（0:禁用 1:启用）

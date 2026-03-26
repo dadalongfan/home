@@ -2,16 +2,29 @@
   <div id="app">
     <PageHeader />
     <main class="main-content">
-      <MembersPage />
+      <!-- 成员列表页 -->
+      <MembersPage v-if="isListPage" />
+      <!-- 成员详情页 -->
+      <MemberDetail v-else />
     </main>
     <PageFooter />
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import PageHeader from '/src/components/PageHeader.vue'
 import PageFooter from '/src/components/PageFooter.vue'
 import MembersPage from './index.vue'
+import MemberDetail from './Detail.vue'
+
+const isListPage = ref(true)
+
+onMounted(() => {
+  // 根据当前HTML文件判断是否为详情页
+  const pathname = window.location.pathname
+  isListPage.value = !pathname.includes('member-detail.html')
+})
 </script>
 
 <style>

@@ -1,18 +1,3 @@
-/*
- Navicat Premium Dump SQL
-
- Source Server         : zff
- Source Server Type    : MySQL
- Source Server Version : 80407 (8.4.7)
- Source Host           : 39.100.78.167:3306
- Source Schema         : academic
-
- Target Server Type    : MySQL
- Target Server Version : 80407 (8.4.7)
- File Encoding         : 65001
-
- Date: 26/03/2026 10:44:57
-*/
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;

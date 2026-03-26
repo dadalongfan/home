@@ -22,8 +22,11 @@
     </div>
 
     <template v-else>
-      <!-- 新闻列表 -->
-      <div class="news-list">
+      <div class="page-layout">
+        <!-- 左侧新闻列表 -->
+        <div class="news-main">
+          <!-- 新闻列表 -->
+          <div class="news-list">
         <div
           v-for="news in filteredNews"
           :key="news.id"
@@ -59,21 +62,46 @@
           </div>
         </div>
 
-        <!-- 空状态 -->
-        <el-empty
-          v-if="filteredNews.length === 0"
-          description="暂无新闻数据"
-          :image-size="200"
-        />
+          <!-- 空状态 -->
+          <el-empty
+            v-if="filteredNews.length === 0"
+            description="暂无新闻数据"
+            :image-size="200"
+          />
+        </div>
       </div>
-    </template>
-  </div>
+
+      <!-- 右侧年度大事件侧边栏 -->
+      <div class="sidebar">
+        <div class="annual-events-widget">
+          <h3 class="widget-title">{{ $t('home.annualEvents') }}</h3>
+          <div class="years-list">
+            <div
+              v-for="year in eventYears"
+              :key="year"
+              class="year-item"
+              @click="goToAnnualEvent(year)"
+            >
+              <span class="year-text">{{ year }}年</span>
+              <el-icon><ArrowRight /></el-icon>
+            </div>
+          </div>
+          <el-empty
+            v-if="eventYears.length === 0"
+            :description="$t('common.noData')"
+            :image-size="100"
+          />
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { ArrowRight, FolderOpened, Loading } from '@element-plus/icons-vue'
-import { newsApi } from '@/api'
+import { newsApi, annualEventApi } from '@/api'
 import i18n from '/src/utils/i18n'
 import { useTranslation } from '/src/utils/i18n/useTranslation'
 
@@ -82,6 +110,10 @@ const loading = ref(true)
 const error = ref('')
 const displayMoreText = ref('查看详情')
 const selectedYear = ref(null)
+
+// 年度大事件年份列表
+const eventYears = ref([])
+const eventYearsLoading = ref(false)
 
 // 监听语言变化
 watch(() => i18n.global.locale.value, (newLocale) => {
@@ -144,6 +176,26 @@ const getCategoryType = (category) => {
 // 跳转到详情页
 const goToDetail = (id) => {
   window.location.href = `./news-detail.html?id=${id}`
+}
+
+// 跳转到年度大事件详情页
+const goToAnnualEvent = (year) => {
+  window.location.href = `./annual-event.html?year=${year}`
+}
+
+// 加载年度大事件年份列表
+const loadEventYears = async () => {
+  try {
+    eventYearsLoading.value = true
+    const res = await annualEventApi.getYears()
+    if (res.code === 200) {
+      eventYears.value = res.data || []
+    }
+  } catch (error) {
+    console.error('加载年度大事件年份失败:', error)
+  } finally {
+    eventYearsLoading.value = false
+  }
 }
 
 // 清除年份筛选
@@ -224,8 +276,9 @@ onMounted(() => {
   if (year) {
     selectedYear.value = year
   }
-  
+
   loadNews()
+  loadEventYears()
 })
 </script>
 
@@ -381,5 +434,79 @@ onMounted(() => {
 
 .news-link a:hover {
   text-decoration: underline;
+}
+
+/* 页面布局 */
+.page-layout {
+  display: flex;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.news-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 右侧边栏 */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.annual-events-widget {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+}
+
+.widget-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--primary-color);
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.years-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.year-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.year-item:hover {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  transform: translateX(5px);
+}
+
+.year-text {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 响应式 */
+@media (max-width: 968px) {
+  .page-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
 }
 </style>

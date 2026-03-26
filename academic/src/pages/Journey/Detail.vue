@@ -92,7 +92,7 @@ const getUrlParam = (name) => {
 
 // 返回列表
 const goBack = () => {
-  window.location.href = './journey.html'
+  window.location.href = './culture.html#section-journey'
 }
 
 // 获取完整图片URL

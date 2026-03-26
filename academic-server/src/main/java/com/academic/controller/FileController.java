@@ -53,9 +53,9 @@ public class FileController {
             // 上传文件到MinIO
             String filePath = minioUtil.uploadImage(file);
 
-            // 返回访问路径
+            // 返回访问路径（完整的MinIO URL）
             Map<String, String> data = new HashMap<>();
-            data.put("url", "/uploads/images/" + filePath.replace("images/", ""));
+            data.put("url", minioUtil.getPublicFileUrl(filePath));
             data.put("filename", filePath.substring(filePath.lastIndexOf("/") + 1));
             data.put("originalFilename", file.getOriginalFilename());
             data.put("size", String.valueOf(file.getSize()));
@@ -92,9 +92,9 @@ public class FileController {
             // 上传文件到MinIO
             String filePath = minioUtil.uploadAvatar(file);
 
-            // 返回访问路径
+            // 返回访问路径（完整的MinIO URL）
             Map<String, String> data = new HashMap<>();
-            data.put("url", "/uploads/avatars/" + filePath.replace("avatars/", ""));
+            data.put("url", minioUtil.getPublicFileUrl(filePath));
             data.put("filename", filePath.substring(filePath.lastIndexOf("/") + 1));
             data.put("originalFilename", file.getOriginalFilename());
             data.put("size", String.valueOf(file.getSize()));
@@ -131,9 +131,9 @@ public class FileController {
             // 上传文件到MinIO
             String filePath = minioUtil.uploadFile(file);
 
-            // 返回访问路径
+            // 返回访问路径（完整的MinIO URL）
             Map<String, String> data = new HashMap<>();
-            data.put("url", "/uploads/files/" + filePath.replace("files/", ""));
+            data.put("url", minioUtil.getPublicFileUrl(filePath));
             data.put("filename", filePath.substring(filePath.lastIndexOf("/") + 1));
             data.put("originalFilename", file.getOriginalFilename());
             data.put("size", String.valueOf(file.getSize()));
@@ -178,7 +178,7 @@ public class FileController {
                     // 上传文件到MinIO
                     String filePath = minioUtil.uploadImage(file);
 
-                    successFiles.put(file.getOriginalFilename(), "/uploads/images/" + filePath.replace("images/", ""));
+                    successFiles.put(file.getOriginalFilename(), minioUtil.getPublicFileUrl(filePath));
 
                 } catch (Exception e) {
                     failedFiles.put(file.getOriginalFilename(), e.getMessage());

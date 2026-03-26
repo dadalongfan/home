@@ -10,9 +10,9 @@ spring:
   # 数据库配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://39.100.78.167:3306/academic?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: longyuan
-    password: ZhengZhou@666888!
+    url: jdbc:mysql://localhost:3306/academic?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: admin
 
   # 文件上传配置
   servlet:
@@ -68,8 +68,8 @@ minio:
 # 腾讯云翻译API配置
 tencent:
   cloud:
-    secret-id: ""
-    secret-key: ""
+    secret-id: ${TENCENT_SECRET_ID:}
+    secret-key: ${TENCENT_SECRET_KEY:}
 
 # 日志配置
 logging:

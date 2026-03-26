@@ -221,16 +221,9 @@ const loadGalleryData = async () => {
     // 更新所有图片数据，等待翻译完成
     const allImagesData = allImagesRes.data || []
 
-    // 处理图片URL，转换为完整URL
-    const processedImagesData = allImagesData.map(image => {
-      if (image.imageUrl && !image.imageUrl.startsWith('http://') && !image.imageUrl.startsWith('https://')) {
-        image.imageUrl = `${API_BASE_URL}${image.imageUrl}`
-      }
-      return image
-    })
-
-    await updateAllImages(processedImagesData)
-    console.log('图片数据:', processedImagesData)
+    // 注意：后端现在直接返回完整的MinIO URL，无需处理
+    await updateAllImages(allImagesData)
+    console.log('图片数据:', allImagesData)
 
     // 按分类组织图片数据
     const imagesByCategory = {}

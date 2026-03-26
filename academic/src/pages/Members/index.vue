@@ -42,9 +42,12 @@
         >
           <h3 class="subsection-title">{{ group.roleName }}</h3>
 
-          <!-- 指导教师样式 -->
-          <div v-if="group.roleName === '指导教师'" class="teacher-card">
-            <div v-for="member in group.members" :key="member.id">
+          <!-- 统一使用指导教师样式 -->
+          <div class="members-grid-two">
+            <div v-for="member in group.members" :key="member.id" 
+                 class="teacher-card-unified"
+                 :class="{ 'is-clickable': group.isClickable }"
+                 @click="group.isClickable && goToMemberDetail(member.id)">
               <template v-if="displayMemberById(member.id)">
                 <div class="teacher-photo">
                   <img v-if="displayMemberById(member.id).avatarUrl" :src="displayMemberById(member.id).avatarUrl" :alt="displayMemberById(member.id).name" />
@@ -52,69 +55,12 @@
                 </div>
                 <div class="teacher-info">
                   <h4>{{ displayMemberById(member.id).name }}</h4>
-                  <p class="teacher-title">{{ displayMemberById(member.id).roleName }}</p>
+                  <p v-if="displayMemberById(member.id).enrollmentYear" class="teacher-title">{{ $t('members.enrollmentYear') }}：{{ displayMemberById(member.id).enrollmentYear }}</p>
+                  <p v-if="displayMemberById(member.id).major" class="teacher-desc">{{ $t('members.major') }}：{{ displayMemberById(member.id).major }}</p>
+                  <p v-if="displayMemberById(member.id).destination" class="teacher-desc">{{ $t('members.destination') }}：{{ displayMemberById(member.id).destination }}</p>
                   <p v-if="displayMemberById(member.id).bio" class="teacher-desc">{{ displayMemberById(member.id).bio }}</p>
                   <p v-if="displayMemberById(member.id).researchDirection" class="teacher-desc">{{ $t('members.researchDirection') }}：{{ displayMemberById(member.id).researchDirection }}</p>
                   <p v-if="displayMemberById(member.id).email" class="teacher-desc">
-                    <el-icon><Message /></el-icon>
-                    {{ displayMemberById(member.id).email }}
-                  </p>
-                </div>
-              </template>
-            </div>
-          </div>
-
-          <!-- 专任教师样式 -->
-          <div v-else-if="group.roleName === '专任教师'" class="teachers-grid">
-            <div v-for="member in group.members" :key="member.id" class="teacher-card-compact">
-              <template v-if="displayMemberById(member.id)">
-                <div class="teacher-avatar-small">
-                  <img v-if="displayMemberById(member.id).avatarUrl" :src="displayMemberById(member.id).avatarUrl" :alt="displayMemberById(member.id).name" />
-                  <div v-else>{{ displayMemberById(member.id).name?.charAt(0) || '教' }}</div>
-                </div>
-                <div class="teacher-info-compact">
-                  <h5>{{ displayMemberById(member.id).name }}</h5>
-                  <p class="teacher-role">{{ displayMemberById(member.id).roleName }}</p>
-                  <p v-if="displayMemberById(member.id).researchDirection" class="teacher-research">{{ $t('members.researchDirection') }}：{{ displayMemberById(member.id).researchDirection }}</p>
-                  <p v-if="displayMemberById(member.id).email" class="teacher-email">
-                    <el-icon><Message /></el-icon>
-                    {{ displayMemberById(member.id).email }}
-                  </p>
-                </div>
-              </template>
-            </div>
-          </div>
-
-          <!-- 研究生样式 -->
-          <div v-else-if="group.roleName === '研究生'" class="members-grid">
-            <div v-for="member in group.members" :key="member.id" class="member-card">
-              <template v-if="displayMemberById(member.id)">
-                <div class="member-avatar">
-                  <img v-if="displayMemberById(member.id).avatarUrl" :src="displayMemberById(member.id).avatarUrl" :alt="displayMemberById(member.id).name" />
-                  <div v-else>{{ displayMemberById(member.id).name?.charAt(0) || '研' }}</div>
-                </div>
-                <div class="member-info">
-                  <h5>{{ displayMemberById(member.id).name }}</h5>
-                  <p v-if="displayMemberById(member.id).researchDirection" class="member-research">{{ displayMemberById(member.id).researchDirection }}</p>
-                  <el-tag v-if="displayMemberById(member.id).honors" size="small" type="success">{{ displayMemberById(member.id).honors }}</el-tag>
-                </div>
-              </template>
-            </div>
-          </div>
-
-          <!-- 其他角色默认样式 -->
-          <div v-else class="teachers-grid">
-            <div v-for="member in group.members" :key="member.id" class="teacher-card-compact">
-              <template v-if="displayMemberById(member.id)">
-                <div class="teacher-avatar-small">
-                  <img v-if="displayMemberById(member.id).avatarUrl" :src="displayMemberById(member.id).avatarUrl" :alt="displayMemberById(member.id).name" />
-                  <div v-else>{{ displayMemberById(member.id).name?.charAt(0) || '成' }}</div>
-                </div>
-                <div class="teacher-info-compact">
-                  <h5>{{ displayMemberById(member.id).name }}</h5>
-                  <p class="teacher-role">{{ displayMemberById(member.id).roleName }}</p>
-                  <p v-if="displayMemberById(member.id).researchDirection" class="teacher-research">{{ $t('members.researchDirection') }}：{{ displayMemberById(member.id).researchDirection }}</p>
-                  <p v-if="displayMemberById(member.id).email" class="teacher-email">
                     <el-icon><Message /></el-icon>
                     {{ displayMemberById(member.id).email }}
                   </p>
@@ -182,6 +128,7 @@ const membersByRole = computed(() => {
       groups.push({
         roleId: role.id,
         roleName: role.name,
+        isClickable: role.isClickable,
         members: roleMembers
       })
     }
@@ -193,6 +140,7 @@ const membersByRole = computed(() => {
     groups.push({
       roleId: null,
       roleName: '其他成员',
+      isClickable: false,
       members: unassignedMembers
     })
   }
@@ -235,6 +183,11 @@ const navItems = computed(() => {
 const handleNavClick = (id) => {
   const roleId = id === 'role-unassigned' ? null : parseInt(id.replace('role-', ''))
   scrollToRole(roleId)
+}
+
+// 跳转到成员详情页
+const goToMemberDetail = (memberId) => {
+  window.location.href = `member-detail.html?id=${memberId}`
 }
 
 // 加载角色列表
@@ -453,15 +406,55 @@ watch(locale, () => {
   letter-spacing: 1px;
 }
 
-/* 指导教师卡片 - 学术风 */
-.teacher-card {
+/* 统一成员网格 - 每行两个 */
+.members-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* 统一教师卡片样式 */
+.teacher-card-unified {
   display: flex;
-  gap: 28px;
+  gap: 24px;
   align-items: flex-start;
   padding: 24px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   border-radius: 12px;
   border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.teacher-card-unified:hover {
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
+  transform: translateY(-4px);
+  border-color: #d0d7de;
+}
+
+/* 可点击的成员卡片 */
+.teacher-card-unified.is-clickable {
+  cursor: pointer;
+  position: relative;
+}
+
+.teacher-card-unified.is-clickable::after {
+  content: '点击查看详情 →';
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 12px;
+  color: var(--primary-light);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.teacher-card-unified.is-clickable:hover::after {
+  opacity: 1;
+}
+
+.teacher-card-unified.is-clickable:hover {
+  border-color: var(--primary-color);
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f4f8 100%);
 }
 
 .teacher-photo {
@@ -493,10 +486,11 @@ watch(locale, () => {
 
 .teacher-info {
   flex: 1;
+  min-width: 0;
 }
 
 .teacher-info h4 {
-  font-size: 26px;
+  font-size: 24px;
   color: var(--primary-color);
   margin: 0 0 10px 0;
   font-weight: 600;
@@ -518,147 +512,19 @@ watch(locale, () => {
   gap: 8px;
   font-size: 14px;
   line-height: 1.6;
-}
-
-/* 专任教师网格 - 学术风 */
-.teachers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.teacher-card-compact {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 12px;
-  padding: 24px;
-  display: flex;
-  gap: 16px;
-  transition: all 0.3s ease;
-  border: 1px solid #e8ecf1;
-}
-
-.teacher-card-compact:hover {
-  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.12);
-  transform: translateY(-4px);
-  border-color: #d0d7de;
-}
-
-.teacher-avatar-small {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.2);
-  border: 2px solid #fff;
-}
-
-.teacher-avatar-small img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.teacher-info-compact h5 {
-  font-size: 18px;
-  color: var(--primary-color);
-  margin: 0 0 6px 0;
-  font-weight: 600;
-}
-
-.teacher-role {
-  font-size: 13px;
-  color: var(--primary-light);
-  margin: 0 0 10px 0;
-  font-weight: 500;
-}
-
-.teacher-research {
-  font-size: 13px;
-  color: #4a5568;
-  margin: 4px 0;
-  line-height: 1.5;
-}
-
-.teacher-email {
-  font-size: 13px;
-  color: #64748b;
-  margin: 8px 0 0 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* 成员网格 - 学术风 */
-.members-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 20px;
-}
-
-.member-card {
-  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  border-radius: 12px;
-  padding: 24px 16px;
-  text-align: center;
-  transition: all 0.3s ease;
-  border: 1px solid #e8ecf1;
-}
-
-.member-card:hover {
-  box-shadow: 0 8px 24px rgba(45, 74, 106, 0.12);
-  transform: translateY(-4px);
-  border-color: #d0d7de;
-}
-
-.member-avatar {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(45, 74, 106, 0.2);
-  border: 2px solid #fff;
-}
-
-.member-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.member-info h5 {
-  font-size: 15px;
-  color: var(--primary-color);
-  margin: 0 0 6px 0;
-  font-weight: 600;
-}
-
-.member-research {
-  font-size: 12px;
-  color: #4a5568;
-  margin: 4px 0;
-  line-height: 1.4;
+  word-break: break-word;
 }
 
 /* 响应式设计 */
 @media (max-width: 1024px) {
   .members-layout {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .members-grid-two {
+    grid-template-columns: 1fr;
   }
 }
 

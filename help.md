@@ -50,3 +50,4 @@
 研究中的 阶段成就 和 代表奖励 隐藏掉，先不展示了
 academic-admin 也隐藏掉，不再展示tab按钮
 
+members 新增 入学年份、专业、毕业去向 （在update_member_detail.sql中写sql语句修改表结构） 字段修改两个前端，一个后端（增加相应的接口）

@@ -141,7 +141,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-  animation: scroll-left 40s linear infinite;
+  animation: scroll-left 60s linear infinite;
 }
 
 @keyframes scroll-left {
@@ -243,7 +243,7 @@ onMounted(() => {
   }
 
   .events-track {
-    animation-duration: 30s;
+    animation-duration: 50s;
   }
 }
 

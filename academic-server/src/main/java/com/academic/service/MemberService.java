@@ -62,7 +62,7 @@ public class MemberService {
     public List<Member> getAllMembers() {
         LambdaQueryWrapper<Member> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Member::getStatus, 1);
-        wrapper.orderByAsc(Member::getGrade).orderByAsc(Member::getId);
+        wrapper.orderByAsc(Member::getId);
         List<Member> members = memberMapper.selectList(wrapper);
         fillRoleNames(members);
         return members;
@@ -78,7 +78,7 @@ public class MemberService {
         LambdaQueryWrapper<Member> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Member::getRoleId, roleId);
         wrapper.eq(Member::getStatus, 1);
-        wrapper.orderByAsc(Member::getGrade);
+        wrapper.orderByAsc(Member::getId);
         List<Member> members = memberMapper.selectList(wrapper);
         fillRoleNames(members);
         return members;
@@ -193,7 +193,7 @@ public class MemberService {
             wrapper.eq(Member::getRoleId, role.getId());
             wrapper.eq(Member::getIsGraduated, false);
             wrapper.eq(Member::getStatus, 1);
-            wrapper.orderByDesc(Member::getGrade);
+            wrapper.orderByDesc(Member::getEnrollmentYear);
             List<Member> members = memberMapper.selectList(wrapper);
             fillRoleNames(members);
             return members;
@@ -210,7 +210,7 @@ public class MemberService {
         LambdaQueryWrapper<Member> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Member::getIsGraduated, true);
         wrapper.eq(Member::getStatus, 1);
-        wrapper.orderByDesc(Member::getGrade);
+        wrapper.orderByDesc(Member::getEnrollmentYear);
         List<Member> members = memberMapper.selectList(wrapper);
         fillRoleNames(members);
         return members;
@@ -242,9 +242,9 @@ public class MemberService {
                     if (sort1 != sort2) {
                         return sort1 - sort2;
                     }
-                    // 同角色内按年级排序
-                    if (m1.getGrade() != null && m2.getGrade() != null) {
-                        return m2.getGrade() - m1.getGrade();
+                    // 同角色内按入学年份排序
+                    if (m1.getEnrollmentYear() != null && m2.getEnrollmentYear() != null) {
+                        return m2.getEnrollmentYear() - m1.getEnrollmentYear();
                     }
                     return 0;
                 })

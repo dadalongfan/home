@@ -23,5 +23,8 @@ export const membersApi = {
   getCurrentGraduates: () => request.get('/members/graduates/current'),
 
   // 获取毕业生
-  getGraduatedStudents: () => request.get('/members/graduates/completed')
+  getGraduatedStudents: () => request.get('/members/graduates/completed'),
+
+  // 获取成员详情
+  getDetail: (id) => request.get(`/members/${id}`)
 }

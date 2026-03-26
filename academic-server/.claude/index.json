@@ -1,0 +1,247 @@
+{
+  "project": {
+    "name": "academic-server",
+    "description": "学术主页管理系统后端服务",
+    "path": "D:\\sx\\home\\academic-server",
+    "type": "java",
+    "framework": "Spring Boot 3.2.0",
+    "scanTime": "2026-02-08T17:12:45+08:00",
+    "scanVersion": "1.0.0"
+  },
+  "modules": [
+    {
+      "name": "config",
+      "path": "src/main/java/com/academic/config",
+      "type": "configuration",
+      "description": "系统配置模块（跨域、MinIO、静态资源、字段填充）",
+      "entryPoints": [],
+      "keyFiles": [
+        "CorsConfig.java",
+        "MinioConfig.java",
+        "StaticResourceConfig.java",
+        "MyMetaObjectHandler.java"
+      ],
+      "hasTests": false,
+      "hasConfig": true,
+      "documentation": "src/main/java/com/academic/config/CLAUDE.md"
+    },
+    {
+      "name": "controller",
+      "path": "src/main/java/com/academic/controller",
+      "type": "api",
+      "description": "REST API 控制器模块（20个控制器）",
+      "entryPoints": [],
+      "keyFiles": [
+        "AuthController.java",
+        "MemberController.java",
+        "NewsController.java",
+        "LeaderController.java",
+        "FileController.java",
+        "TranslationController.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/controller/CLAUDE.md",
+      "apiCount": 20
+    },
+    {
+      "name": "service",
+      "path": "src/main/java/com/academic/service",
+      "type": "business",
+      "description": "业务逻辑服务模块",
+      "entryPoints": [],
+      "keyFiles": [
+        "AuthService.java",
+        "MemberService.java",
+        "NewsService.java",
+        "TranslationService.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/service/CLAUDE.md",
+      "implementations": [
+        "LeaderInfoServiceImpl.java",
+        "LeaderEducationServiceImpl.java",
+        "LeaderWorkExperienceServiceImpl.java"
+      ]
+    },
+    {
+      "name": "mapper",
+      "path": "src/main/java/com/academic/mapper",
+      "type": "data",
+      "description": "数据访问层模块（MyBatis-Plus Mapper）",
+      "entryPoints": [],
+      "keyFiles": [
+        "MemberMapper.java",
+        "NewsMapper.java",
+        "LeaderInfoMapper.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/mapper/CLAUDE.md",
+      "mapperCount": 20
+    },
+    {
+      "name": "entity",
+      "path": "src/main/java/com/academic/entity",
+      "type": "model",
+      "description": "数据库实体模型模块（20个实体类）",
+      "entryPoints": [],
+      "keyFiles": [
+        "BaseEntity.java",
+        "Member.java",
+        "LeaderInfo.java",
+        "News.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/entity/CLAUDE.md",
+      "entityCount": 20
+    },
+    {
+      "name": "dto",
+      "path": "src/main/java/com/academic/dto",
+      "type": "model",
+      "description": "数据传输对象模块",
+      "entryPoints": [],
+      "keyFiles": [
+        "LoginRequest.java",
+        "LoginResponse.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/dto/CLAUDE.md",
+      "dtoCount": 2
+    },
+    {
+      "name": "common",
+      "path": "src/main/java/com/academic/common",
+      "type": "utility",
+      "description": "通用组件模块（统一响应、JWT工具）",
+      "entryPoints": [],
+      "keyFiles": [
+        "Result.java",
+        "JwtUtil.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/common/CLAUDE.md"
+    },
+    {
+      "name": "utils",
+      "path": "src/main/java/com/academic/utils",
+      "type": "utility",
+      "description": "工具类模块（MinIO、文件删除）",
+      "entryPoints": [],
+      "keyFiles": [
+        "MinioUtil.java",
+        "FileDeleteUtil.java"
+      ],
+      "hasTests": false,
+      "hasConfig": false,
+      "documentation": "src/main/java/com/academic/utils/CLAUDE.md"
+    }
+  ],
+  "statistics": {
+    "totalFiles": 83,
+    "scannedFiles": 83,
+    "coveragePercent": 100,
+    "language": "Java",
+    "framework": "Spring Boot",
+    "orm": "MyBatis-Plus",
+    "database": "MySQL"
+  },
+  "keyPaths": {
+    "applicationEntry": "src/main/java/com/academic/AcademicApplication.java",
+    "configFile": "src/main/resources/application.yml",
+    "buildFile": "pom.xml",
+    "readme": "README.md"
+  },
+  "dependencies": {
+    "springBoot": "3.2.0",
+    "mybatisPlus": "3.5.7",
+    "jwt": "0.12.3",
+    "lombok": "1.18.30",
+    "minio": "8.5.6",
+    "tencentCloud": "3.1.1000",
+    "mysql": "mysql-connector-j"
+  },
+  "apiRoutes": {
+    "auth": "/api/auth",
+    "members": "/api/members",
+    "news": "/api/news",
+    "leader": "/api/leader",
+    "papers": "/api/papers",
+    "projects": "/api/projects",
+    "patents": "/api/patents",
+    "honors": "/api/honors",
+    "partners": "/api/partners",
+    "recruitment": "/api/recruitment",
+    "slideshows": "/api/slideshows",
+    "gallery": "/api/gallery-*",
+    "files": "/api/files",
+    "translate": "/api/translate"
+  },
+  "databaseTables": [
+    "admin",
+    "members",
+    "member_roles",
+    "leader_info",
+    "leader_education",
+    "leader_work_experience",
+    "news",
+    "papers",
+    "projects",
+    "patents",
+    "honors",
+    "partners",
+    "recruitment",
+    "slideshows",
+    "gallery_categories",
+    "gallery_images",
+    "research_directions",
+    "expertise"
+  ],
+  "ignoredPaths": [
+    "target/**",
+    "uploads/**",
+    ".idea/**",
+    ".vscode/**",
+    "*.swp",
+    "*.swo",
+    "*~",
+    ".DS_Store",
+    "Thumbs.db",
+    "logs/**",
+    "*.log",
+    "*.tmp",
+    "*.temp",
+    ".trae/**",
+    "*.jar",
+    "*.war",
+    "*.ear",
+    "*.zip",
+    "*.tar.gz",
+    "*.rar",
+    ".env",
+    ".env.local",
+    ".env.*.local",
+    "*.class",
+    "*.classpath",
+    "*.project",
+    ".settings/**"
+  ],
+  "gaps": [],
+  "recommendations": [
+    "补充单元测试：Service 层业务逻辑测试",
+    "补充集成测试：Controller 层 API 测试",
+    "添加数据库迁移脚本（database.sql）",
+    "实现统一异常处理器（@RestControllerAdvice）",
+    "添加 API 文档（Swagger/OpenAPI）",
+    "实现 Token 刷新机制",
+    "添加请求日志拦截器",
+    "实现操作日志记录",
+    "添加数据备份策略"
+  ],
+  "truncated": false
+}

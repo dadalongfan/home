@@ -77,6 +77,10 @@ public class MemberRoleService {
         if (role.getIsVisible() == null) {
             role.setIsVisible(true);
         }
+        // 默认不可点击
+        if (role.getIsClickable() == null) {
+            role.setIsClickable(false);
+        }
         // 默认启用
         if (role.getStatus() == null) {
             role.setStatus(1);

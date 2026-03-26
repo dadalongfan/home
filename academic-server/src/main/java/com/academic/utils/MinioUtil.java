@@ -141,7 +141,7 @@ public class MinioUtil {
     }
 
     /**
-     * 获取文件URL
+     * 获取文件URL（预签名URL，有效期1天）
      */
     public String getFileUrl(String filePath) throws Exception {
         // 从URL中提取文件路径
@@ -161,5 +161,34 @@ public class MinioUtil {
 
         log.info("获取MinIO文件URL成功: {}", url);
         return url;
+    }
+
+    /**
+     * 获取文件公开访问URL（永久有效，不使用预签名）
+     * 用于MinIO Bucket设置为公开访问时
+     *
+     * @param filePath 文件路径，如 "images/2026-03-25/xxx.jpg"
+     * @return 完整的HTTP访问URL
+     */
+    public String getPublicFileUrl(String filePath) {
+        // 从URL中提取文件路径
+        if (filePath.startsWith("/uploads/")) {
+            filePath = filePath.replace("/uploads/", "");
+        }
+
+        // 直接拼接永久URL：http://endpoint/bucket-name/file-path
+        String publicUrl = endpoint + "/" + bucketName + "/" + filePath;
+
+        log.info("生成MinIO公开URL: {}", publicUrl);
+        return publicUrl;
+    }
+
+    /**
+     * 获取Bucket名称
+     *
+     * @return bucket名称
+     */
+    public String getBucketName() {
+        return bucketName;
     }
 }

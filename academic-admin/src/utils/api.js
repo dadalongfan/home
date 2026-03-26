@@ -10,17 +10,11 @@ if (typeof __API_BASE_URL__ === 'undefined') {
 const API_BASE_URL = __API_BASE_URL__
 
 // 获取完整的图片URL用于预览
+// 注意：后端现在直接返回完整的MinIO URL，无需转换
+// 此函数保留用于兼容性，直接返回原始URL
 const getFullImageUrl = (url) => {
   if (!url) return ''
-  // 如果已经是完整URL则直接返回
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url
-  }
-  // 生产环境使用完整的后端服务URL
-  if (import.meta.env.PROD) {
-    return `${API_BASE_URL}${url}`
-  }
-  // 开发环境使用相对路径，通过vite代理访问
+  // 后端已返回完整URL，直接返回
   return url
 }
 
